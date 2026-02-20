@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmers SMS Market Price Service</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8f5e9;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 0 10px gray;
+        }
+        h2 {
+            text-align: center;
+            color: green;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: darkgreen;
+        }
+        .message {
+            margin-top: 15px;
+            color: blue;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Farmers Market Price SMS Service</h2>
+
+    <label>Farmer Name:</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label>Mobile Number:</label>
+    <input type="text" id="mobile" placeholder="Enter mobile number">
+
+    <label>Select Crop:</label>
+    <select id="crop">
+        <option value="Maize">Maize</option>
+        <option value="Rice">Rice</option>
+        <option value="Wheat">Wheat</option>
+        <option value="Tomato">Tomato</option>
+    </select>
+
+    <label>Select Market Location:</label>
+    <select id="location">
+        <option value="Central Market">Central Market</option>
+        <option value="City Market">City Market</option>
+        <option value="Village Market">Village Market</option>
+    </select>
+
+    <button onclick="generateSMSLink()">Send SMS</button>
+
+    <div class="message" id="output"></div>
+</div>
+
+<script>
+function generateSMSLink() {
+    var name = document.getElementById("name").value.trim();
+    var mobile = document.getElementById("mobile").value.trim();
+    var crop = document.getElementById("crop").value;
+    var location = document.getElementById("location").value;
+
+    if(name === "" || mobile === "") {
+        document.getElementById("output").innerHTML = "Please fill all required fields!";
+        return;
+    }
+
+    // Simulated market prices
+    var prices = {
+        "Maize": "Ksh 2500 per bag",
+        "Rice": "Ksh 4500 per bag",
+        "Wheat": "Ksh 3000 per bag",
+        "Tomato": "Ksh 80 per kg"
+    };
+
+    var message = encodeURIComponent(
+        "Hello " + name + 
+        ", Current price of " + crop + 
+        " at " + location + " is " + prices[crop]
+    );
+
+    // SMS link (opens default SMS app)
+    var smsLink = "sms:" + mobile + "?body=" + message;
+
+    // Show clickable link
+    document.getElementById("output").innerHTML = 
+        '<a href="' + smsLink + '" style="color:green;font-weight:bold;">Click here to send SMS</a>';
+}
+</script>
+
+</body>
+</html>
